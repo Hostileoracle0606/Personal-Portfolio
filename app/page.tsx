@@ -1,66 +1,44 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import ChladniCanvas from '@/components/canvas/ChladniCanvas'
+import Typewriter from '@/components/ui/Typewriter'
+import CoordsTracker from '@/components/ui/CoordsTracker'
+import Link from 'next/link'
+import '@/styles/home.css'
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+    <>
+      <ChladniCanvas />
+      <main>
+        <section className="hero">
+          <CoordsTracker />
+          <h1 className="hero-title">
+            Trinab<br />
+            <span className="signal">_</span>
+          </h1>
+          <div className="hero-tagline">
+            <span className="meta">Input Stream_</span>
+            <Typewriter />
+          </div>
+          <div className="hero-fig">FIG. A</div>
+          <nav className="nav-cards">
+            <Link href="/blog" className="nav-card">
+              <span className="meta">01 // Writing</span>
+              <span className="nav-card-title">Blog_</span>
+              <span className="nav-card-desc">Notes and project logs from the process.</span>
+            </Link>
+            <Link href="/projects" className="nav-card">
+              <span className="meta">02 // Work</span>
+              <span className="nav-card-title">Projects_</span>
+              <span className="nav-card-desc">Case files. Things built. Things shipped.</span>
+            </Link>
+            <Link href="/commits" className="nav-card">
+              <span className="meta">03 // Live</span>
+              <span className="nav-card-title">Commits_</span>
+              <span className="nav-card-desc">Real-time GitHub activity feed.</span>
+            </Link>
+          </nav>
+        </section>
       </main>
-    </div>
-  );
+    </>
+  )
 }

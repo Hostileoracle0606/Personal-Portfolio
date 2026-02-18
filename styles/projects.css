@@ -1,0 +1,109 @@
+.projects-header {
+  grid-column: 2 / 12;
+  padding: var(--space-16) 0 var(--space-8);
+  border-bottom: 1px solid var(--grid-line);
+}
+
+.projects-grid {
+  grid-column: 2 / 12;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  margin-top: var(--space-8);
+}
+
+@media (min-width: 900px) {
+  .projects-grid { grid-template-columns: 1fr 1fr; }
+}
+
+.project-card {
+  border: 1px solid var(--grid-line);
+  padding: var(--space-8);
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  text-decoration: none;
+  color: var(--text);
+  overflow: hidden;
+}
+
+@media (min-width: 900px) {
+  .project-card:nth-child(even) {
+    margin-top: var(--space-16);
+    margin-left: -1px;
+  }
+}
+
+.project-stamp {
+  display: inline-block;
+  padding: 3px 10px;
+  border: 1.5px solid;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  transform: rotate(-2deg);
+  width: fit-content;
+}
+
+.stamp-RESEARCH { border-color: var(--text-dim); color: var(--text-dim); }
+.stamp-BUILD    { border-color: var(--secondary); color: var(--secondary); }
+.stamp-SHIPPED  { border-color: var(--signal); color: var(--signal); }
+.stamp-ONGOING  { border-color: var(--terminal-green); color: var(--terminal-green); }
+
+.project-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin: var(--space-6) 0 var(--space-3);
+}
+
+.project-sub {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  margin-bottom: var(--space-6);
+}
+
+.project-desc {
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: var(--text-dim);
+  flex: 1;
+}
+
+.redacted-line {
+  display: block;
+  background: var(--text-dimmer);
+  color: transparent;
+  user-select: none;
+  margin: var(--space-2) 0;
+  font-size: 0.8rem;
+  height: 1.2em;
+  transition: none;
+}
+
+.project-card:hover .redacted-line {
+  background: transparent;
+  color: var(--text-dim);
+  animation: revealRedact 0.1s steps(1, end) forwards;
+}
+
+@keyframes revealRedact {
+  0%  { background: var(--signal); color: var(--bg); }
+  50% { background: transparent; color: var(--text-dim); }
+}
+
+.project-arrow {
+  position: absolute;
+  bottom: var(--space-6);
+  right: var(--space-6);
+  font-size: 1.5rem;
+  color: var(--text-dimmer);
+}
+
+.project-card:hover { border-color: var(--signal); }
+.project-card:hover .project-arrow { color: var(--signal); }

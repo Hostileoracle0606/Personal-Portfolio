@@ -1,0 +1,121 @@
+.commits-page {
+  padding-top: 80px;
+  min-height: 100vh;
+}
+
+.commits-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-6) var(--space-8);
+  border-bottom: 1px solid var(--signal);
+}
+
+.commits-title {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--signal);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.4; transform: scale(0.8); }
+}
+
+.commits-feed {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.commit-row {
+  display: grid;
+  grid-template-columns: 140px 1fr auto;
+  gap: var(--space-6);
+  padding: var(--space-4) var(--space-8);
+  border-bottom: 1px solid var(--grid-line);
+  align-items: center;
+}
+
+.commit-row:hover { background: var(--surface); }
+
+.commit-repo {
+  font-size: 0.7rem;
+  color: var(--terminal-green);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.commit-msg {
+  font-size: 0.85rem;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  overflow: hidden;
+}
+
+.commit-msg::before {
+  content: '>';
+  color: var(--signal);
+  flex-shrink: 0;
+}
+
+.commit-sha {
+  font-size: 0.65rem;
+  color: var(--text-dimmer);
+  font-family: var(--font-mono);
+  flex-shrink: 0;
+}
+
+.commit-time {
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+.heatmap-section {
+  padding: var(--space-8);
+  border-top: 1px solid var(--grid-line);
+  margin-top: var(--space-8);
+}
+
+.heatmap-grid {
+  display: flex;
+  gap: 3px;
+  flex-wrap: wrap;
+  margin-top: var(--space-4);
+}
+
+.heatmap-cell {
+  width: 10px;
+  height: 10px;
+  background: var(--grid-line);
+  flex-shrink: 0;
+}
+
+.heatmap-cell[data-level="1"] { background: rgba(207, 255, 4, 0.3); }
+.heatmap-cell[data-level="2"] { background: rgba(207, 255, 4, 0.55); }
+.heatmap-cell[data-level="3"] { background: rgba(207, 255, 4, 0.8); }
+.heatmap-cell[data-level="4"] { background: var(--signal); }
+
+.commits-empty {
+  padding: var(--space-16) var(--space-8);
+  color: var(--text-dim);
+  font-size: 0.85rem;
+}

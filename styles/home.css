@@ -1,0 +1,120 @@
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  align-content: center;
+  padding: var(--space-8) var(--space-6);
+  position: relative;
+  border-bottom: 1px solid var(--grid-line);
+}
+
+.hero-coords {
+  position: absolute;
+  top: var(--space-6);
+  right: var(--space-6);
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  text-align: right;
+  text-transform: uppercase;
+  line-height: 1.8;
+}
+
+.hero-fig {
+  position: absolute;
+  bottom: var(--space-6);
+  left: var(--space-6);
+  border: 1px solid var(--text-dimmer);
+  padding: 4px 8px;
+  font-size: 0.65rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+
+.hero-title {
+  grid-column: 2 / 12;
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 10vw, 12rem);
+  font-weight: 700;
+  line-height: 0.88;
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
+  mix-blend-mode: exclusion;
+  word-break: break-word;
+  margin-bottom: var(--space-12);
+}
+
+.hero-tagline {
+  grid-column: 4 / 10;
+  border-left: 2px solid var(--signal);
+  padding-left: var(--space-6);
+  font-size: clamp(1rem, 2vw, 1.4rem);
+  line-height: 1.5;
+  min-height: 3em;
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.hero-tagline .meta {
+  margin-bottom: var(--space-3);
+}
+
+/* Navigation cards below fold */
+.nav-cards {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: var(--space-24);
+  border-top: 1px solid var(--grid-line);
+}
+
+.nav-card {
+  padding: var(--space-8) var(--space-6);
+  border-right: 1px solid var(--grid-line);
+  text-decoration: none;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  transition: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.nav-card:last-child { border-right: none; }
+
+.nav-card::after {
+  content: '↘';
+  position: absolute;
+  bottom: var(--space-6);
+  right: var(--space-6);
+  font-size: 1.5rem;
+  color: var(--text-dim);
+}
+
+.nav-card:hover {
+  background: var(--signal);
+  color: var(--bg);
+}
+
+.nav-card:hover .meta { color: rgba(13,13,13,0.6); }
+.nav-card:hover::after { color: var(--bg); }
+
+.nav-card-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.nav-card-desc {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  max-width: 200px;
+  line-height: 1.5;
+}
+
+.nav-card:hover .nav-card-desc { color: rgba(13,13,13,0.7); }

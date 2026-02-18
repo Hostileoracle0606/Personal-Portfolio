@@ -1,0 +1,51 @@
+.lab-page {
+  padding: 120px var(--space-8) var(--space-8);
+  max-width: 800px;
+}
+
+.lab-warning {
+  border: 1px solid var(--secondary);
+  padding: var(--space-4) var(--space-6);
+  margin-bottom: var(--space-12);
+  font-size: 0.75rem;
+  color: var(--secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.lab-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 5rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+  margin-bottom: var(--space-8);
+}
+
+.lab-entries {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.lab-entry {
+  padding: var(--space-6) 0;
+  border-bottom: 1px dashed var(--grid-line);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.lab-entry-date {
+  font-size: 0.65rem;
+  color: var(--text-dimmer);
+}
+
+.lab-entry-content {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--text-dim);
+}
+
+.lab-entry-content strong { color: var(--text); }
