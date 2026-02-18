@@ -1,0 +1,84 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@300..700&display=swap');
+@import './tokens.css';
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  cursor: crosshair;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-mono);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scanlines overlay */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.15) 2px,
+    rgba(0, 0, 0, 0.15) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Grid utility */
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--grid-gap);
+}
+
+/* Border utilities */
+.border-r { border-right: 1px solid var(--grid-line); }
+.border-l { border-left: 1px solid var(--grid-line); }
+.border-b { border-bottom: 1px solid var(--grid-line); }
+.border-t { border-top: 1px solid var(--grid-line); }
+.border-signal { border-color: var(--signal) !important; }
+
+/* Typography utilities */
+.meta { font-size: 0.7rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.1em; }
+.signal { color: var(--signal); }
+.terminal { color: var(--terminal-green); }
+
+/* Mechanical snap animation */
+@keyframes mechanicalIn {
+  0%   { opacity: 0; transform: translateY(8px); }
+  49%  { opacity: 0; transform: translateY(8px); }
+  50%  { opacity: 1; background: var(--signal); color: var(--bg); transform: translateY(0); }
+  100% { background: transparent; color: inherit; }
+}
+
+.snap-in {
+  opacity: 0;
+  animation: mechanicalIn 0.15s steps(2, end) forwards;
+}
+
+/* Cursor blink */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.cursor-blink {
+  display: inline-block;
+  width: 10px;
+  height: 1.2em;
+  background: var(--signal);
+  vertical-align: middle;
+  animation: blink 1s step-end infinite;
+}
