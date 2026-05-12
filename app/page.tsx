@@ -1,25 +1,22 @@
-import ChladniCanvas from '@/components/canvas/ChladniCanvas'
-import Typewriter from '@/components/ui/Typewriter'
-import CoordsTracker from '@/components/ui/CoordsTracker'
+import MatrixCanvas from '@/components/canvas/MatrixCanvas'
+import HeroStatement from '@/components/ui/HeroStatement'
+import IntroController from '@/components/ui/IntroController'
+import Ticker from '@/components/layout/Ticker'
 import Link from 'next/link'
 import '@/styles/home.css'
 
 export default function HomePage() {
   return (
-    <>
-      <ChladniCanvas />
-      <main>
-        <section className="hero">
-          <CoordsTracker />
-          <h1 className="hero-title">
-            Trinab<br />
-            <span className="signal">_</span>
-          </h1>
-          <div className="hero-tagline">
-            <span className="meta">Input Stream_</span>
-            <Typewriter />
-          </div>
-          <div className="hero-fig">FIG. A</div>
+    <main>
+      <IntroController />
+      <section className="hero">
+        <MatrixCanvas />
+        <div className="hero-top">
+          <HeroStatement />
+        </div>
+
+        <div className="hero-bottom">
+          <Ticker />
           <nav className="nav-cards">
             <Link href="/blog" className="nav-card">
               <span className="meta">01 // Writing</span>
@@ -31,14 +28,14 @@ export default function HomePage() {
               <span className="nav-card-title">Projects_</span>
               <span className="nav-card-desc">Case files. Things built. Things shipped.</span>
             </Link>
-            <Link href="/commits" className="nav-card">
-              <span className="meta">03 // Live</span>
-              <span className="nav-card-title">Commits_</span>
-              <span className="nav-card-desc">Real-time GitHub activity feed.</span>
+            <Link href="/experience" className="nav-card">
+              <span className="meta">03 // Track Record</span>
+              <span className="nav-card-title">Experience_</span>
+              <span className="nav-card-desc">Companies. Roles. Receipts.</span>
             </Link>
           </nav>
-        </section>
-      </main>
-    </>
+        </div>
+      </section>
+    </main>
   )
 }

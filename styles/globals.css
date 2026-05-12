@@ -1,6 +1,40 @@
 @import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@300..700&display=swap');
 @import './tokens.css';
 
+.global-social {
+  position: fixed;
+  top: var(--space-6);
+  right: var(--space-6);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  background: var(--bg);
+}
+
+.global-social a {
+  color: var(--text-dim);
+  text-decoration: none;
+  padding: 0 0.625rem;
+  border: 1px solid transparent;
+  height: 2.25rem;
+  display: inline-flex;
+  align-items: center;
+  transition: none;
+}
+
+.global-social a:hover {
+  color: var(--bg);
+  background: var(--signal);
+  border-color: var(--signal);
+}
+
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -10,6 +44,11 @@
 
 html {
   scroll-behavior: auto;
+  /* Root tracks vmin — no ceiling so 100vh always equals ~50rem at any zoom.
+     Two declarations: browsers use the last one they understand.
+     Calibrated: 1rem ≈ 16px at 1440×800 (vmin=800, 2vmin=16px). */
+  font-size: 2vmin;          /* fallback: no floor, covers all modern browsers */
+  font-size: max(8px, 2vmin); /* preferred: adds 8px floor for extreme zoom-in */
 }
 
 body {
@@ -54,6 +93,16 @@ body::after {
 .meta { font-size: 0.7rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.1em; }
 .signal { color: var(--signal); }
 .terminal { color: var(--terminal-green); }
+
+.tag {
+  font-size: 0.65rem;
+  padding: 2px 6px;
+  border: 1px solid var(--grid-line);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+  display: inline-block;
+}
 
 /* Mechanical snap animation */
 @keyframes mechanicalIn {

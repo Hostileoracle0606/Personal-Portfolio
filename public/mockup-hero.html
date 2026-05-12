@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mockup — Hero Matrix Warp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg:          #0D0D0D;
+      --grid-line:   #1E1E1E;
+      --signal:      #CFFF04;
+      --text:        #E8E8E0;
+      --text-dim:    #666;
+      --text-dimmer: #333;
+      --font-mono:   'Space Mono', monospace;
+      --font-display:'Space Grotesk', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: max(8px, 2vmin); }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-mono);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Nav */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      height: 3.5rem; padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--bg); border-bottom: 1px solid var(--grid-line);
+      z-index: 200;
+    }
+    .nav-logo {
+      font-family: var(--font-display); font-weight: 700; font-size: 1rem;
+      text-transform: uppercase; letter-spacing: 0.04em; color: var(--signal);
+    }
+    .nav-links {
+      display: flex; gap: 1.5rem;
+      font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    /* Hero shell */
+    .hero {
+      height: 100vh; height: 100dvh;
+      display: flex; flex-direction: column;
+      padding-top: 3.5rem;
+      border-bottom: 1px solid var(--grid-line);
+    }
+
+    /*
+      hero-top is the canvas parent. position:relative lets the canvas
+      sit at position:absolute;inset:0 inside it. overflow:hidden clips
+      the canvas to this zone exactly. isolation:isolate gives us a local
+      stacking context so z-index on the title and canvas are resolved
+      relative to each other, not the document root.
+    */
+    .hero-top {
+      flex: 1; min-height: 0;
+      position: relative; overflow: hidden; isolation: isolate;
+      display: flex; align-items: center;
+      padding: 0 2rem;
+    }
+
+    /* Canvas inserted by JS — sits behind everything */
+    #matrix-canvas {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      z-index: 0; pointer-events: none;
+      display: block;
+    }
+
+    /* Title — above canvas */
+    .hero-statement {
+      position: relative; z-index: 5;
+      display: flex; flex-direction: column;
+      flex: 0 0 auto;
+    }
+    .hero-greeting-plain {
+      font-family: var(--font-mono); font-size: 1.4rem; font-weight: 400;
+      letter-spacing: 0.06em; line-height: 1; margin-bottom: 0.25em;
+      color: var(--text);
+    }
+    .hero-greeting-name {
+      font-family: var(--font-display); font-size: 11rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: -0.04em; line-height: 0.86;
+      color: var(--signal);
+      text-shadow: 0 0 20px #0D0D0D, 0 0 45px #0D0D0D, 0 0 90px rgba(13,13,13,0.95), 0 0 160px rgba(13,13,13,0.85), 0 0 240px rgba(13,13,13,0.7);
+    }
+    .hero-conjunction {
+      font-family: var(--font-display); font-size: 11rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: -0.04em; line-height: 0.86;
+      color: var(--text);
+      text-shadow: 0 0 20px #0D0D0D, 0 0 45px #0D0D0D, 0 0 90px rgba(13,13,13,0.95), 0 0 160px rgba(13,13,13,0.85), 0 0 240px rgba(13,13,13,0.7);
+    }
+    .hero-typed {
+      font-family: var(--font-display); font-size: 10rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: -0.04em; line-height: 0.86;
+      color: var(--signal);
+      text-shadow: 0 0 20px #0D0D0D, 0 0 45px #0D0D0D, 0 0 90px rgba(13,13,13,0.95), 0 0 160px rgba(13,13,13,0.85), 0 0 240px rgba(13,13,13,0.7);
+    }
+    .cursor-blink {
+      display: inline-block; width: 0.55rem; height: 0.82em;
+      background: var(--signal); vertical-align: baseline;
+      margin-left: 3px; animation: blink 1s step-end infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* Hero bottom */
+    .hero-bottom {
+      flex-shrink: 0;
+      display: flex; flex-direction: column;
+      border-top: 1px solid var(--grid-line);
+    }
+    .ticker-bar {
+      padding: 0.75rem 2rem;
+      font-size: 0.68rem; color: var(--text-dimmer);
+      text-transform: uppercase; letter-spacing: 0.12em;
+      border-bottom: 1px solid var(--grid-line);
+    }
+    .ticker-bar strong { color: var(--signal); font-weight: 400; margin-right: 0.5rem; }
+    .nav-cards { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .nav-card {
+      padding: 1.5rem 2rem 2rem;
+      border-right: 1px solid var(--grid-line);
+      text-decoration: none; color: var(--text);
+      display: flex; flex-direction: column; gap: 0.75rem;
+      position: relative;
+    }
+    .nav-card:last-child { border-right: none; }
+    .nav-card::after {
+      content: '↘'; position: absolute;
+      bottom: 1.5rem; right: 2rem; color: var(--text-dimmer);
+    }
+    .nav-card:hover { background: var(--signal); color: var(--bg); }
+    .nav-card:hover .meta { color: rgba(13,13,13,0.6); }
+    .nav-card:hover .nav-card-desc { color: rgba(13,13,13,0.7); }
+    .nav-card:hover::after { color: var(--bg); }
+    .meta {
+      font-size: 0.68rem; color: var(--text-dimmer);
+      text-transform: uppercase; letter-spacing: 0.12em;
+    }
+    .nav-card-title {
+      font-family: var(--font-display); font-size: 2rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: -0.03em; line-height: 1;
+    }
+    .nav-card-desc {
+      font-size: 0.8rem; color: var(--text-dim); line-height: 1.5; max-width: 28ch;
+    }
+
+    /* Mockup badge */
+    .mockup-badge {
+      position: fixed; bottom: 1rem; right: 1rem;
+      padding: 0.35rem 0.7rem;
+      border: 1px solid var(--grid-line); background: var(--bg);
+      font-size: 0.58rem; color: var(--text-dimmer);
+      text-transform: uppercase; letter-spacing: 0.1em; z-index: 999;
+    }
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <span class="nav-logo">Trinab_</span>
+  <div class="nav-links">
+    <span>Github ↗</span>
+    <span>LinkedIn ↗</span>
+    <span>Email ↗</span>
+    <span>CV ↗</span>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-top" id="hero-top">
+    <!--
+      Canvas is injected here by JS (first child, z-index 0).
+      Title sits above it via z-index 5.
+    -->
+    <h1 class="hero-statement" id="hero-title">
+      <span class="hero-greeting-plain">Hi, I'm&nbsp;</span>
+      <span class="hero-greeting-name">Trinab</span>
+      <span class="hero-conjunction">and I</span>
+      <span class="hero-typed">build things.<span class="cursor-blink"></span></span>
+    </h1>
+  </div>
+
+  <div class="hero-bottom">
+    <div class="ticker-bar">
+      <strong>CURRENTLY //</strong>
+      STATUS · EXPLORING FALL 2026 INTERNSHIPS &nbsp;·&nbsp;
+      ROLE · SWE INTERN @ TRNDG [ACTIVE] &nbsp;·&nbsp;
+      BUILDING · CONTEXTUAL INTELLIGENCE SOLUTIONS [WIP]
+    </div>
+    <nav class="nav-cards">
+      <a href="#" class="nav-card">
+        <span class="meta">01 // Writing</span>
+        <span class="nav-card-title">Blog_</span>
+        <span class="nav-card-desc">Notes and project logs from the process.</span>
+      </a>
+      <a href="#" class="nav-card">
+        <span class="meta">02 // Work</span>
+        <span class="nav-card-title">Projects_</span>
+        <span class="nav-card-desc">Case files. Things built. Things shipped.</span>
+      </a>
+      <a href="#" class="nav-card">
+        <span class="meta">03 // Track Record</span>
+        <span class="nav-card-title">Experience_</span>
+        <span class="nav-card-desc">Companies. Roles. Receipts.</span>
+      </a>
+    </nav>
+  </div>
+</section>
+
+<div class="mockup-badge">Mockup · Hero Matrix Warp</div>
+
+<script>
+/* ════════════════════════════════════════════════════════════════════
+   CHARACTER SET — half-width katakana + digits + symbols
+   ════════════════════════════════════════════════════════════════════ */
+const CHARS = Array.from(
+  'ｦｧｨｩｪｫｬｭｮｯｰｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ' +
+  '0123456789' +
+  '.:|+*=#!?'
+);
+
+/* Atlas layout: 16 chars per row, 44×44 px per cell (bigger glyphs) */
+const ATLAS_COLS = 16;
+const CELL_PX    = 44;
+const FONT_PX    = 28;
+const ATLAS_ROWS = Math.ceil(CHARS.length / ATLAS_COLS);
+
+/* ════════════════════════════════════════════════════════════════════
+   VERTEX SHADER — lens warp only (mouse interaction moved to FS)
+   ════════════════════════════════════════════════════════════════════ */
+const VS = `
+precision highp float;
+
+attribute vec3 a_pos;
+attribute vec2 a_uv;
+
+varying vec2  vUV;
+varying float vLens;
+
+void main() {
+  vUV   = a_uv;   /* no UV warp — DOM compositing handles letter masking */
+  vLens = 0.0;
+  gl_Position = vec4(a_pos.xy, 0.0, 1.0);
+}
+`;
+
+/* ── VS tweak: softer warp since there is no void to carve ─────── */
+
+/* ════════════════════════════════════════════════════════════════════
+   FRAGMENT SHADER
+   ─────────────────────────────────────────────────────────────────
+   Three behaviours stacked:
+
+   D — DEPTH STRATIFICATION
+       Each column is randomly assigned one of three tiers.
+       Foreground (≈⅓): fast (0.38–0.56 UV/s), full brightness.
+       Midground  (≈⅓): medium speed, 58% brightness, more transparent.
+       Background (≈⅓): slow (0.05–0.12 UV/s), 26% brightness, very dim.
+       The result reads as a volumetric field — title floats in front of
+       layered depth rather than sitting on a flat pattern.
+
+   A — MULTIPLE HEADS (foreground tier only)
+       Foreground columns run three independent heads spaced 0.35 apart.
+       Mid/background columns run a single head.
+       This makes the foreground dense and energetic while the background
+       breathes slowly — reinforcing the depth illusion from D.
+
+   F — CURSOR RESET
+       When the cursor is within ~6 column-widths of a column, that
+       column's primary headY is blended toward the cursor's Y position.
+       The column head snaps to the cursor and continues falling from
+       there. Moving the cursor across the field leaves a wake of heads
+       restarting from wherever the cursor passed — finger-in-waterfall.
+       When cursor leaves the area, columns resume their natural phases.
+   ════════════════════════════════════════════════════════════════════ */
+const FS = `
+precision highp float;
+
+varying vec2  vUV;
+varying float vLens;
+
+uniform float uTime;
+uniform vec2  uMouse;
+uniform sampler2D uAtlas;
+uniform float uAtlasCols;
+uniform float uAtlasRows;
+uniform float uCharCount;
+uniform vec2  uTitleCenter;
+
+const float COLS = 68.0;
+const float ROWS = 36.0;
+
+float h1(float n) { return fract(sin(n) * 43758.5453); }
+float h2(vec2  p) { return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5453); }
+
+/* Brightness of one trail.  Power 1.2 gives a long, gradual fade
+   from bright head down to near-black, making the tail clearly visible
+   across many character rows before it vanishes.                       */
+float trailBright(float uvy, float headY, float tLen) {
+  float dy = uvy - headY;
+  dy -= floor(dy + 0.5);
+  float inTrail = step(-tLen, dy) * (1.0 - step(0.001, dy));
+  float t = clamp(1.0 + dy / tLen, 0.0, 1.0);
+  float b = pow(t, 1.2) * inTrail;           /* 1.2 = long visible fade  */
+  return max(b, step(abs(dy), 0.55 / ROWS) * 1.7);
+}
+
+float atHead(float uvy, float headY) {
+  float dy = uvy - headY;
+  dy -= floor(dy + 0.5);
+  return step(abs(dy), 0.55 / ROWS);
+}
+
+void main() {
+  vec2 uv = vUV;
+  if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) {
+    gl_FragColor = vec4(0.0);
+    return;
+  }
+
+  /* No title mask — rain fills the entire hero-top.
+     The title is a DOM element (z-index 5) that renders on top of the
+     canvas (z-index 0), so it stays perfectly readable.               */
+
+  /* ── Per-column seeds ───────────────────────────────────────── */
+  float col    = floor(uv.x * COLS);
+  vec2  cellUV = vec2(fract(uv.x * COLS), fract(uv.y * ROWS));
+  float seed   = h1(col * 7.31 + 1.17);
+  float phase  = h1(col * 3.73);
+
+  /* ── D: Depth tier ──────────────────────────────────────────── */
+  float tier = floor(h1(col * 13.7 + 5.3) * 3.0);
+
+  float speed, brightMult, tLen, alphaMult;
+  if (tier < 0.5) {         /* foreground — fast, full brightness         */
+    speed      = 0.38 + seed * 0.18;
+    brightMult = 1.00;
+    tLen       = 0.34 + seed * 0.10;   /* ≥0.34 so 3 heads cover column */
+    alphaMult  = 1.00;
+  } else if (tier < 1.5) {  /* midground — clearly visible                */
+    speed      = 0.18 + seed * 0.12;
+    brightMult = 0.78;
+    tLen       = 0.50 + seed * 0.10;   /* ≥0.5 so 2 heads cover column  */
+    alphaMult  = 0.92;
+  } else {                  /* background — slow, still readable          */
+    speed      = 0.07 + seed * 0.09;
+    brightMult = 0.50;
+    tLen       = 0.50 + seed * 0.12;
+    alphaMult  = 0.78;
+  }
+
+  /* ── F: Cursor reset ────────────────────────────────────────── */
+  float mouseActive = step(0.0, uMouse.x) * step(0.0, uMouse.y);
+  float snapStr     = smoothstep(6.0 / COLS, 0.0, abs(uv.x - uMouse.x))
+                    * mouseActive;
+  float baseY    = fract(phase + uTime * speed);
+  float snappedY = mix(baseY, uMouse.y, snapStr);
+
+  /* ── A: staggered heads so trails cover the column continuously  */
+  float bright = 0.0;
+  float isHead = 0.0;
+
+  if (tier < 0.5) {          /* foreground: 3 heads at 0.33 spacing       */
+    float h1y = snappedY;
+    float h2y = fract(snappedY + 0.33);
+    float h3y = fract(snappedY + 0.67);
+    bright = max(max(trailBright(uv.y, h1y, tLen),
+                     trailBright(uv.y, h2y, tLen)),
+                     trailBright(uv.y, h3y, tLen));
+    isHead = min(1.0, atHead(uv.y, h1y) +
+                      atHead(uv.y, h2y) +
+                      atHead(uv.y, h3y));
+  } else {                   /* mid + bg: 2 heads at 0.5 spacing          */
+    float h1y = snappedY;
+    float h2y = fract(snappedY + 0.5);
+    bright = max(trailBright(uv.y, h1y, tLen),
+                 trailBright(uv.y, h2y, tLen));
+    isHead = min(1.0, atHead(uv.y, h1y) + atHead(uv.y, h2y));
+  }
+
+  bright *= brightMult;
+
+  /* ── Atlas character lookup ─────────────────────────────────── */
+  float charRate = (5.0 + seed * 6.0) * (tier < 0.5 ? 1.8 : 1.0);
+  float rate     = charRate * (1.0 + 2.0 * isHead);
+  float charT    = floor(uTime * rate);
+  float row      = floor(uv.y * ROWS);
+  float cIdx     = floor(h2(vec2(col, charT + row * 0.017)) * uCharCount);
+  vec2  aCell    = vec2(mod(cIdx, uAtlasCols), floor(cIdx / uAtlasCols));
+  float charV    = texture2D(uAtlas, (aCell + cellUV) / vec2(uAtlasCols, uAtlasRows)).r;
+
+  /* 0.14 ambient: even inter-stroke gaps show a dim green glow,
+     making the trail body read as a solid fading column of light. */
+  float rain = bright * max(0.14, charV);
+
+  /* ── Radial dimming — pure distance from title centre ───────── */
+  float dist = length(uv - uTitleCenter);
+  float prox = 1.0 - smoothstep(0.02, 0.26, dist);
+  rain *= mix(1.0, 0.08, prox);
+
+  /* ── Colour ─────────────────────────────────────────────────── */
+  vec3 sigCol  = vec3(0.812, 1.000, 0.016);
+  vec3 midCol  = vec3(0.06,  0.55,  0.16);
+  vec3 tailCol = vec3(0.02,  0.18,  0.05);
+
+  vec3 col_out = mix(tailCol, midCol,  smoothstep(0.0, 0.55, rain));
+  col_out      = mix(col_out, sigCol,  smoothstep(0.5, 1.0,  rain + isHead * 0.5));
+  col_out     += sigCol * vLens * 1.2 * rain;
+
+  /* No vignette — rain reaches every pixel edge to edge */
+  gl_FragColor = vec4(col_out, rain * 0.94 * alphaMult);
+}
+`;
+
+/* ════════════════════════════════════════════════════════════════════
+   ATLAS BUILDER
+   ─────────────────────────────────────────────────────────────────
+   Renders all CHARS onto an offscreen Canvas 2D, then uploads to a
+   WebGL RGBA texture.  The browser handles all font shaping and
+   Unicode rendering — we just sample the result in the shader.
+
+   Font stack: Space Mono first (loaded by Google Fonts), then system
+   Japanese fonts for the katakana glyphs (Space Mono lacks them).
+   ════════════════════════════════════════════════════════════════════ */
+function buildAtlas(gl) {
+  const W = ATLAS_COLS * CELL_PX;
+  const H = ATLAS_ROWS * CELL_PX;
+
+  const ac = document.createElement('canvas');
+  ac.width = W; ac.height = H;
+  const ctx = ac.getContext('2d');
+
+  ctx.fillStyle = '#000';
+  ctx.fillRect(0, 0, W, H);
+
+  /* Japanese glyphs need a system font; fall back through common stacks */
+  ctx.font = `${FONT_PX}px 'Hiragino Kaku Gothic ProN','Hiragino Sans','Meiryo','MS Gothic','Osaka',monospace`;
+  ctx.fillStyle = '#fff';
+  ctx.textAlign    = 'center';
+  ctx.textBaseline = 'middle';
+
+  CHARS.forEach((ch, i) => {
+    const cx = (i % ATLAS_COLS + 0.5) * CELL_PX;
+    const cy = (Math.floor(i / ATLAS_COLS) + 0.5) * CELL_PX;
+    ctx.fillText(ch, cx, cy);
+  });
+
+  const tex = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, tex);
+  /* Upload without UNPACK_FLIP_Y — canvas top-left maps to UV (0,0)
+     which matches our geometry's UV convention (v=0 at screen top). */
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, ac);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+
+  return tex;
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   INIT
+   ════════════════════════════════════════════════════════════════════ */
+/* Wait for fonts so the katakana glyph atlas renders correctly */
+document.fonts.ready.then(() => {
+  requestAnimationFrame(() => requestAnimationFrame(initGL));
+});
+
+function initGL() {
+  const heroTop = document.getElementById('hero-top');
+  const titleEl = document.getElementById('hero-title');
+
+  const canvas = document.createElement('canvas');
+  canvas.id = 'matrix-canvas';
+  heroTop.insertBefore(canvas, heroTop.firstChild);
+
+  const gl = canvas.getContext('webgl', {
+    alpha: true, premultipliedAlpha: false,
+    antialias: false, depth: false, stencil: false,
+  });
+  if (!gl) { console.warn('[Mockup] WebGL unavailable.'); canvas.remove(); return; }
+
+  gl.enable(gl.BLEND);
+  gl.blendFuncSeparate(
+    gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA,
+    gl.ONE,       gl.ONE_MINUS_SRC_ALPHA
+  );
+
+  function mkShader(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+      console.error('[Mockup] Shader:', gl.getShaderInfoLog(s));
+      return null;
+    }
+    return s;
+  }
+
+  const vs = mkShader(gl.VERTEX_SHADER,   VS);
+  const fs = mkShader(gl.FRAGMENT_SHADER, FS);
+  if (!vs || !fs) return;
+
+  const prog = gl.createProgram();
+  gl.attachShader(prog, vs); gl.attachShader(prog, fs);
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+    console.error('[Mockup] Link:', gl.getProgramInfoLog(prog)); return;
+  }
+  gl.useProgram(prog);
+
+  /* ── Subdivided mesh ────────────────────────────────────────── */
+  const SEGS = 32;
+  const verts = [], uvs = [], idx = [];
+  for (let r = 0; r <= SEGS; r++) {
+    for (let c = 0; c <= SEGS; c++) {
+      const u = c / SEGS, v = r / SEGS;
+      verts.push(u * 2 - 1, 1 - v * 2, 0);
+      uvs.push(u, v);
+    }
+  }
+  for (let r = 0; r < SEGS; r++) {
+    for (let c = 0; c < SEGS; c++) {
+      const a = r * (SEGS+1) + c;
+      idx.push(a, a+1, a+SEGS+1,  a+1, a+SEGS+2, a+SEGS+1);
+    }
+  }
+  const idxCount = idx.length;
+
+  const bufPos = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, bufPos);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(verts), gl.STATIC_DRAW);
+
+  const bufUV = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, bufUV);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(uvs), gl.STATIC_DRAW);
+
+  const bufIdx = gl.createBuffer();
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, bufIdx);
+  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(idx), gl.STATIC_DRAW);
+
+  const aPosLoc = gl.getAttribLocation(prog, 'a_pos');
+  const aUVLoc  = gl.getAttribLocation(prog, 'a_uv');
+
+  gl.bindBuffer(gl.ARRAY_BUFFER, bufPos);
+  gl.enableVertexAttribArray(aPosLoc);
+  gl.vertexAttribPointer(aPosLoc, 3, gl.FLOAT, false, 0, 0);
+
+  gl.bindBuffer(gl.ARRAY_BUFFER, bufUV);
+  gl.enableVertexAttribArray(aUVLoc);
+  gl.vertexAttribPointer(aUVLoc, 2, gl.FLOAT, false, 0, 0);
+
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, bufIdx);
+
+  /* ── Atlas texture ──────────────────────────────────────────── */
+  const atlasTex = buildAtlas(gl);
+  gl.activeTexture(gl.TEXTURE0);
+  gl.bindTexture(gl.TEXTURE_2D, atlasTex);
+  gl.uniform1i(gl.getUniformLocation(prog, 'uAtlas'),     0);
+  gl.uniform1f(gl.getUniformLocation(prog, 'uAtlasCols'), ATLAS_COLS);
+  gl.uniform1f(gl.getUniformLocation(prog, 'uAtlasRows'), ATLAS_ROWS);
+  gl.uniform1f(gl.getUniformLocation(prog, 'uCharCount'), CHARS.length);
+
+  const uTime  = gl.getUniformLocation(prog, 'uTime');
+  const uMouse = gl.getUniformLocation(prog, 'uMouse');
+  const uTC  = gl.getUniformLocation(prog, 'uTitleCenter');
+
+  let tcx = 0.25, tcy = 0.5;
+
+  function syncTitle() {
+    const pr  = heroTop.getBoundingClientRect();
+    const ref = titleEl.querySelector('.hero-conjunction');
+    const tr  = (ref || titleEl).getBoundingClientRect();
+    tcx = (tr.left - pr.left) / pr.width;  /* left edge of "AND I", not centre */
+    tcy = (tr.top  + tr.height * 0.5 - pr.top)  / pr.height;
+  }
+
+  function resize() {
+    const r = heroTop.getBoundingClientRect();
+    canvas.width  = Math.round(r.width  * devicePixelRatio);
+    canvas.height = Math.round(r.height * devicePixelRatio);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    syncTitle();
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+
+  /* ── Mouse — cursor reset uses UV coords, -2 when off-canvas ── */
+  let mx = -2, my = -2;
+  heroTop.addEventListener('mousemove', e => {
+    const r = heroTop.getBoundingClientRect();
+    mx = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+    my = Math.max(0, Math.min(1, (e.clientY - r.top)  / r.height));
+  });
+  heroTop.addEventListener('mouseleave', () => { mx = -2; my = -2; });
+
+  /* ── Render loop ────────────────────────────────────────────── */
+  let t = 0;
+  function frame() {
+    gl.clearColor(0, 0, 0, 0);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+
+    gl.uniform1f(uTime,  t);
+    gl.uniform2f(uTC,    tcx, tcy);
+    gl.uniform2f(uMouse, mx, my);
+
+    gl.drawElements(gl.TRIANGLES, idxCount, gl.UNSIGNED_SHORT, 0);
+    t += 0.016;
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+</script>
+
+</body>
+</html>

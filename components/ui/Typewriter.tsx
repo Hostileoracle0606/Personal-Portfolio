@@ -2,15 +2,17 @@
 
 import { useEffect, useRef, useState } from 'react'
 
+// The sentence reads: "Hi, I'm Trinab — and I [typed part]"
+// Sequence types the ending, corrects, lands on final phrase
 const SEQUENCE = [
-  { text: "I build things.", deleteBackTo: 2 },
-  { text: "I research things.", deleteBackTo: 2 },
-  { text: "I ask questions...", deleteBackTo: null },
+  { text: "build things.", deleteBackTo: 0 },
+  { text: "research things.", deleteBackTo: 0 },
+  { text: "have questions...", deleteBackTo: null }, // final — stays
 ]
 
-const TYPE_SPEED = 70
-const DELETE_SPEED = 40
-const PAUSE_AFTER = 1400
+const TYPE_SPEED = 75
+const DELETE_SPEED = 35
+const PAUSE_AFTER = 1200
 
 export default function Typewriter() {
   const [displayed, setDisplayed] = useState('')
@@ -40,16 +42,16 @@ export default function Typewriter() {
         } else {
           isDeleting.current = false
           phase.current++
-          timeout = setTimeout(tick, TYPE_SPEED)
+          charIndex.current = 0
+          timeout = setTimeout(tick, TYPE_SPEED * 2)
         }
         return
       }
 
-      // Typing forward
       if (charIndex.current < current.text.length) {
         charIndex.current++
         setDisplayed(current.text.substring(0, charIndex.current))
-        timeout = setTimeout(tick, TYPE_SPEED + Math.random() * 40)
+        timeout = setTimeout(tick, TYPE_SPEED + Math.random() * 35)
       } else {
         if (current.deleteBackTo !== null) {
           isPaused.current = true
@@ -58,14 +60,14 @@ export default function Typewriter() {
       }
     }
 
-    timeout = setTimeout(tick, 1200)
+    timeout = setTimeout(tick, 900)
     return () => clearTimeout(timeout)
   }, [])
 
   return (
-    <span>
+    <span className="typewriter-ending">
       {displayed}
-      <span className="cursor-blink" style={{ marginLeft: '2px' }} />
+      <span className="cursor-blink" />
     </span>
   )
 }

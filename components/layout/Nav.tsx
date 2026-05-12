@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { usePathname } from 'next/navigation'
 import Link from 'next/link'
 import '@/styles/nav.css'
 
@@ -8,12 +9,21 @@ const LINKS = [
   { href: '/', label: 'Home', index: '00' },
   { href: '/blog', label: 'Blog', index: '01' },
   { href: '/projects', label: 'Projects', index: '02' },
-  { href: '/commits', label: 'Commits', index: '03' },
+  { href: '/experience', label: 'Experience', index: '03' },
+  { href: '/publications', label: 'Publications', index: '04' },
+  { href: '/education', label: 'Education', index: '05' },
 ]
 
 export default function Nav() {
   const [open, setOpen] = useState(false)
   const [labBuffer, setLabBuffer] = useState('')
+  const pathname = usePathname()
+
+  // Close overlay after the new route is committed, not on link click —
+  // closing on click exposes the hero behind the overlay for a frame before the new page renders.
+  useEffect(() => {
+    setOpen(false)
+  }, [pathname])
 
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
@@ -41,7 +51,7 @@ export default function Nav() {
           <ul className="nav-links">
             {LINKS.map((link) => (
               <li key={link.href}>
-                <Link href={link.href} onClick={() => setOpen(false)}>
+                <Link href={link.href}>
                   {link.label}
                 </Link>
               </li>

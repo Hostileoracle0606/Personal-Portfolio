@@ -29,6 +29,65 @@
   overflow: hidden;
 }
 
+.project-card.has-thumb {
+  padding: 0;
+}
+
+.project-thumb {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-bottom: 1px solid var(--grid-line);
+  background: var(--surface);
+}
+
+.project-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: grayscale(0.4) contrast(1.05);
+  transition: none;
+}
+
+.project-thumb-iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  pointer-events: none;
+}
+
+.project-card.has-thumb:hover .project-thumb img {
+  filter: grayscale(0) contrast(1.1);
+}
+
+.project-thumb-badge {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  padding: 3px 8px;
+  background: var(--bg);
+  color: var(--signal);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border: 1px solid var(--signal);
+  z-index: 2;
+}
+
+.project-card.has-thumb .project-card-body {
+  padding: var(--space-8) var(--space-8) 0;
+  flex: 1;
+}
+
+.project-card.has-thumb > div:last-of-type {
+  padding: 0 var(--space-8) var(--space-8);
+}
+
 @media (min-width: 900px) {
   .project-card:nth-child(even) {
     margin-top: var(--space-16);
@@ -52,6 +111,14 @@
 .stamp-BUILD    { border-color: var(--secondary); color: var(--secondary); }
 .stamp-SHIPPED  { border-color: var(--signal); color: var(--signal); }
 .stamp-ONGOING  { border-color: var(--terminal-green); color: var(--terminal-green); }
+.stamp-LIVE     { border-color: var(--signal); background: var(--signal); color: var(--bg); }
+
+.project-stamp-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
 
 .project-title {
   font-family: var(--font-display);
@@ -107,3 +174,87 @@
 
 .project-card:hover { border-color: var(--signal); }
 .project-card:hover .project-arrow { color: var(--signal); }
+
+/* ── Teaser "more coming" card ── */
+.teaser-card {
+  border: 1px dashed var(--grid-line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  position: relative;
+  overflow: hidden;
+}
+
+.teaser-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 12px,
+    rgba(255,255,255,0.015) 12px,
+    rgba(255,255,255,0.015) 13px
+  );
+  pointer-events: none;
+}
+
+.teaser-interior {
+  text-align: center;
+  padding: var(--space-8);
+  position: relative;
+  z-index: 1;
+}
+
+.teaser-headline {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  color: var(--text-dimmer);
+  margin: var(--space-6) 0 var(--space-8);
+}
+
+.teaser-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-8);
+}
+
+.teaser-redacted {
+  width: auto;
+  display: inline-block;
+  background: var(--text-dimmer);
+  color: transparent;
+  user-select: none;
+  font-size: 0.7rem;
+  height: 1.1em;
+  opacity: 0.5;
+}
+
+.teaser-footnote {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  animation: blink 2s step-end infinite;
+}
+
+.teaser-card:hover {
+  border-color: var(--signal);
+}
+
+.teaser-card:hover .teaser-headline {
+  color: var(--signal);
+}
+
+.teaser-card:hover .teaser-redacted {
+  background: var(--signal);
+  opacity: 0.3;
+}

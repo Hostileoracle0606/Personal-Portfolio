@@ -11,7 +11,7 @@ export default function BlogPage() {
   const filtered = filter === 'all' ? posts : posts.filter(p => p.type === filter)
 
   return (
-    <main style={{ paddingTop: '80px' }}>
+    <main style={{ paddingTop: '5rem' }}>
       <div className="grid-12">
         <div className="blog-header">
           <span className="meta">01 // Writing</span>
@@ -22,7 +22,7 @@ export default function BlogPage() {
             textTransform: 'uppercase',
             letterSpacing: '-0.04em',
             lineHeight: 0.9,
-            marginTop: '16px',
+            marginTop: '1rem',
           }}>
             Blog_
           </h1>
@@ -53,7 +53,7 @@ export default function BlogPage() {
               </Link>
             ) : (
               <Link key={post.slug} href={`/blog/${post.slug}`} className="post-log">
-                <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                   {post.status && (
                     <span className={`post-log-status ${post.status}`}>{post.status}</span>
                   )}

@@ -25,7 +25,7 @@ export default function LabPage() {
         The<br />
         <span className="signal">Lab_</span>
       </h1>
-      <p className="meta" style={{ marginBottom: '48px' }}>
+      <p className="meta" style={{ marginBottom: '3rem' }}>
         Half-finished thoughts. Unresolved questions. Public notebook.
       </p>
       <div className="lab-entries">

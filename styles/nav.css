@@ -6,12 +6,16 @@
   font-family: var(--font-mono);
   font-size: 1.5rem;
   color: var(--signal);
-  background: none;
+  background: var(--bg);
   border: none;
   cursor: crosshair;
   transition: none;
   letter-spacing: -0.05em;
-  padding: 4px 8px;
+  padding: 0.25rem 0.5rem;
+  height: 2.25rem;
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
 }
 
 .nav-trigger:hover {
@@ -27,20 +31,14 @@
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   align-items: center;
+  padding-top: 7.5rem;
+  padding-bottom: 4rem;
   pointer-events: none;
   opacity: 0;
 }
 
-@keyframes navOpen {
-  0%   { opacity: 0; }
-  1%   { opacity: 1; background: var(--signal); }
-  15%  { background: var(--signal); }
-  16%  { background: var(--bg); }
-  100% { background: var(--bg); opacity: 1; }
-}
-
 .nav-overlay.open {
-  animation: navOpen 0.2s steps(3, end) forwards;
+  opacity: 1;
   pointer-events: all;
 }
 
@@ -50,6 +48,22 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
+  max-height: calc(100vh - 11.5rem);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--text-dim) transparent;
+}
+
+.nav-links::-webkit-scrollbar {
+  width: 6px;
+}
+
+.nav-links::-webkit-scrollbar-thumb {
+  background: var(--text-dim);
+}
+
+.nav-links::-webkit-scrollbar-track {
+  background: transparent;
 }
 
 .nav-links li {
@@ -92,7 +106,11 @@
   background: none;
   border: none;
   cursor: crosshair;
-  padding: 4px 8px;
+  padding: 0.25rem 0.5rem;
+  height: 2.25rem;
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
 }
 
 .nav-close:hover {
